@@ -1,0 +1,742 @@
+@font-face{
+
+  font-family:'Romantic';
+
+  src:
+  url('assets/fonts/romantic.otf')
+  format('opentype');
+
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+
+  overflow-x:hidden;
+
+  font-family:'Poppins',sans-serif;
+
+  background:
+  linear-gradient(
+  rgba(255,192,203,.65),
+  rgba(255,182,193,.65)),
+
+  url('images/background.jpg');
+
+  background-size:cover;
+  background-position:center;
+  background-attachment:fixed;
+
+  color:white;
+}
+
+/* FLOWERS */
+
+.flowers{
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:-1;
+}
+
+.flower{
+  position:absolute;
+  top:-100px;
+  animation:fall linear infinite;
+}
+
+/* GIF */
+
+.gif-overlay{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+}
+
+.floating-gif{
+
+  position:absolute;
+
+  opacity:.55;
+
+  pointer-events:none;
+
+  filter:
+  drop-shadow(0 0 20px rgba(255,255,255,.5));
+
+  animation:
+  gifFloat 6s ease-in-out infinite;
+}
+
+.gif1{
+
+  width:520px;
+
+  top:5%;
+  left:-3%;
+
+  opacity:.75;
+
+  mix-blend-mode:screen;
+}
+
+.gif2{
+
+  width:420px;
+
+  bottom:3%;
+  right:-2%;
+
+  opacity:.55;
+}
+
+/* STICKERS */
+
+.dynamic-sticker{
+  position:fixed;
+  width:85px;
+  opacity:.85;
+  pointer-events:none;
+  z-index:2;
+  animation:float 4s infinite ease-in-out;
+}
+
+.sticker-heart{
+  top:18%;
+  left:10%;
+}
+
+.sticker-kiss{
+  top:60%;
+  right:8%;
+}
+
+.sticker-sparkle{
+  top:35%;
+  right:20%;
+}
+
+.sticker-cat{
+  bottom:10%;
+  left:6%;
+}
+
+/* START */
+
+#start-screen{
+  position:fixed;
+  inset:0;
+
+  background:
+  linear-gradient(
+  180deg,
+  #ffc8dd,
+  #ffafcc);
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  z-index:9999;
+
+  padding:20px;
+}
+
+.start-container{
+  text-align:center;
+  max-width:700px;
+}
+
+.start-title{
+  font-family:'Romantic';
+  font-size:4rem;
+}
+
+.start-subtitle{
+  margin-top:25px;
+  line-height:2;
+}
+
+#startBtn{
+  margin-top:45px;
+}
+
+/* LOADING */
+
+#loading-screen{
+
+  position:fixed;
+  inset:0;
+
+  background:
+  linear-gradient(
+  180deg,
+  #ffc8dd,
+  #ffb3c6);
+
+  display:flex;
+
+  justify-content:center;
+  align-items:center;
+
+  text-align:center;
+
+  z-index:9998;
+
+  padding:20px;
+}
+
+.loading-container{
+
+  width:100%;
+  max-width:500px;
+
+  display:flex;
+  flex-direction:column;
+
+  justify-content:center;
+  align-items:center;
+
+  text-align:center;
+}
+
+.loading-title{
+  font-size:2rem;
+  margin-bottom:30px;
+}
+
+.loader-wrapper{
+  width:100%;
+  display:flex;
+  justify-content:center;
+}
+
+.heart-loader{
+  width:320px;
+  height:22px;
+  background:white;
+  border-radius:50px;
+  overflow:hidden;
+}
+
+.heart-fill{
+  width:0%;
+  height:100%;
+  background:#ff4d6d;
+  animation:load 9s linear forwards;
+}
+
+.typing-box{
+
+  margin-top:35px;
+
+  line-height:2.2;
+
+  min-height:140px;
+
+  display:flex;
+  flex-direction:column;
+
+  justify-content:flex-start;
+  align-items:center;
+
+  text-align:center;
+}
+
+/* HERO */
+
+.hero{
+  min-height:100vh;
+
+  display:flex;
+  flex-direction:column;
+
+  justify-content:center;
+  align-items:center;
+
+  text-align:center;
+
+  padding:20px;
+}
+
+.birthday-title{
+  font-family:'Romantic';
+  font-size:5rem;
+}
+
+.subtitle{
+  margin-top:20px;
+}
+
+/* BUTTON */
+
+.primary-btn,
+#startBtn{
+
+  margin-top:40px;
+
+  padding:16px 40px;
+
+  border:none;
+  border-radius:50px;
+
+  background:white;
+  color:#ff4d6d;
+
+  font-weight:600;
+
+  font-size:1rem;
+
+  cursor:pointer;
+
+  transition:.4s;
+}
+
+.primary-btn:hover,
+#startBtn:hover{
+  transform:scale(1.05);
+}
+
+#showPhotoBtn,
+#openLetterBtn,
+#hugBtn{
+  opacity:0;
+}
+
+/* CAKE */
+
+.cake-section{
+
+  min-height:100vh;
+
+  display:flex;
+  flex-direction:column;
+
+  justify-content:center;
+  align-items:center;
+
+  text-align:center;
+
+  padding:20px;
+}
+
+.section-title{
+  font-family:'Romantic';
+  font-size:3rem;
+  margin-bottom:40px;
+}
+
+.cake{
+  position:relative;
+  width:280px;
+  height:260px;
+}
+
+.cake-body{
+
+  position:absolute;
+  bottom:40px;
+
+  width:280px;
+  height:120px;
+
+  background:
+  linear-gradient(
+  180deg,
+  #ff8fab,
+  #ff4d6d);
+
+  border-radius:25px;
+}
+
+.middle-layer{
+
+  position:absolute;
+  bottom:120px;
+
+  width:240px;
+  height:70px;
+
+  left:20px;
+
+  background:
+  linear-gradient(
+  180deg,
+  #ffd6e0,
+  #ff8fab);
+
+  border-radius:20px;
+}
+
+.icing{
+
+  position:absolute;
+  top:40px;
+
+  width:240px;
+  height:30px;
+
+  left:20px;
+
+  background:#fff0f3;
+
+  border-radius:20px;
+}
+
+.plate{
+
+  position:absolute;
+  bottom:20px;
+
+  width:320px;
+  height:20px;
+
+  left:-20px;
+
+  background:#ffffff90;
+
+  border-radius:50px;
+}
+
+.candles{
+
+  position:absolute;
+  width:100%;
+
+  top:10px;
+
+  display:flex;
+  justify-content:space-around;
+}
+
+.candle{
+
+  width:10px;
+  height:55px;
+
+  background:white;
+
+  position:relative;
+
+  border-radius:10px;
+}
+
+.flame{
+
+  width:16px;
+  height:16px;
+
+  background:gold;
+
+  border-radius:50%;
+
+  position:absolute;
+
+  top:-15px;
+  left:-3px;
+
+  animation:flicker .5s infinite alternate;
+}
+
+.counter{
+  margin-top:35px;
+  margin-bottom:15px;
+}
+
+/* LETTER */
+
+.letter-section{
+
+  min-height:100vh;
+
+  display:flex;
+  flex-direction:column;
+
+  justify-content:center;
+  align-items:center;
+
+  padding:20px;
+}
+
+.envelope{
+
+  position:relative;
+
+  width:420px;
+  max-width:90%;
+
+  height:270px;
+
+  background:white;
+
+  border-radius:20px;
+
+  overflow:hidden;
+}
+
+.top{
+
+  position:absolute;
+
+  width:100%;
+  height:100px;
+
+  background:#ff8fab;
+
+  clip-path:
+  polygon(0 0,100% 0,50% 100%);
+
+  transform-origin:top;
+
+  z-index:5;
+
+  cursor:pointer;
+}
+
+.letter{
+
+  position:absolute;
+
+  width:100%;
+  height:100%;
+
+  background:#fff0f3;
+
+  top:100%;
+
+  padding:30px;
+
+  color:#333;
+
+  overflow:auto;
+}
+
+.letter-content{
+  line-height:2;
+  font-size:1rem;
+  white-space:pre-line;
+}
+
+/* PHOTO */
+
+.photo-section{
+  min-height:100vh;
+  padding:120px 20px;
+  text-align:center;
+}
+
+.photo-title{
+  font-family:'Romantic';
+  font-size:4rem;
+}
+
+.photo-grid{
+
+  margin-top:60px;
+
+  display:flex;
+  flex-wrap:wrap;
+
+  justify-content:center;
+
+  gap:30px;
+}
+
+.photo{
+
+  width:220px;
+
+  background:white;
+
+  padding:12px 12px 25px;
+
+  border-radius:10px;
+
+  box-shadow:
+  0 10px 30px rgba(0,0,0,.2);
+
+  opacity:0;
+
+  transform:
+  translateY(100px)
+  rotate(0deg);
+}
+
+.photo img{
+  width:100%;
+  border-radius:8px;
+}
+
+.photo p{
+
+  color:#444;
+
+  margin-top:15px;
+
+  font-size:.95rem;
+
+  font-style:italic;
+}
+
+/* HUG */
+
+.hug-section{
+
+  min-height:100vh;
+
+  display:flex;
+  flex-direction:column;
+
+  justify-content:center;
+  align-items:center;
+
+  text-align:center;
+
+  padding:20px;
+}
+
+.hug-img{
+  width:320px;
+  animation:float 4s infinite ease-in-out;
+}
+
+.hug-section h1{
+  font-family:'Romantic';
+  font-size:4rem;
+  margin-top:20px;
+}
+
+.hug-section p{
+  margin-top:15px;
+}
+
+/* ANIMATION */
+
+@keyframes load{
+  to{
+    width:100%;
+  }
+}
+
+@keyframes flicker{
+
+  from{
+    transform:scale(1);
+  }
+
+  to{
+    transform:scale(1.2);
+  }
+
+}
+
+@keyframes fall{
+
+  from{
+    transform:
+    translateY(-100px)
+    rotate(0deg);
+  }
+
+  to{
+    transform:
+    translateY(120vh)
+    rotate(360deg);
+  }
+
+}
+
+@keyframes float{
+
+  0%{
+    transform:translateY(0);
+  }
+
+  50%{
+    transform:translateY(-15px);
+  }
+
+  100%{
+    transform:translateY(0);
+  }
+
+}
+
+@keyframes gifFloat{
+
+  0%{
+    transform:
+    translateY(0px)
+    scale(1);
+  }
+
+  50%{
+    transform:
+    translateY(-18px)
+    scale(1.04);
+  }
+
+  100%{
+    transform:
+    translateY(0px)
+    scale(1);
+  }
+
+}
+
+.hidden{
+  display:none;
+}
+
+@media(max-width:768px){
+
+  .birthday-title{
+    font-size:2.8rem;
+  }
+
+  .start-title{
+    font-size:2.6rem;
+  }
+
+  .section-title{
+    font-size:2.2rem;
+  }
+
+  .photo-title{
+    font-size:2.5rem;
+  }
+
+  .hug-section h1{
+    font-size:2.3rem;
+  }
+
+  .cake{
+    transform:scale(.9);
+  }
+
+  .dynamic-sticker{
+    width:60px;
+  }
+
+  .gif1{
+    width:300px;
+    left:-15%;
+    top:8%;
+  }
+
+  .gif2{
+    width:240px;
+    right:-10%;
+    bottom:5%;
+  }
+
+}

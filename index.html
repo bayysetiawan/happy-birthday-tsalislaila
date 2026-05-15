@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+  content="width=device-width, initial-scale=1.0">
+
+  <title>Happy Birthday My Love ♡</title>
+
+  <link rel="stylesheet"
+  href="style.css">
+
+  <!-- GOOGLE FONT -->
+  <link rel="preconnect"
+  href="https://fonts.googleapis.com">
+
+  <link rel="preconnect"
+  href="https://fonts.gstatic.com"
+  crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+  rel="stylesheet">
+
+  <!-- GSAP -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+
+</head>
+
+<body>
+
+  <!-- MUSIC -->
+  <audio id="bgMusic" loop>
+    <source src="music/music.mp3" type="audio/mp3">
+  </audio>
+
+  <!-- SOUNDS -->
+  <audio id="candleSound">
+    <source src="sounds/candle.mp3" type="audio/mp3">
+  </audio>
+
+  <audio id="paperSound">
+    <source src="sounds/paper-open.mp3" type="audio/mp3">
+  </audio>
+
+  <audio id="cameraSound">
+    <source src="sounds/camera.mp3" type="audio/mp3">
+  </audio>
+
+  <audio id="clickSound">
+    <source src="sounds/click.mp3" type="audio/mp3">
+  </audio>
+
+  <audio id="confettiSound">
+    <source src="sounds/confetti.mp3" type="audio/mp3">
+  </audio>
+
+  <!-- FLOWERS -->
+  <div class="flowers"
+  id="flowers"></div>
+
+  <!-- GIF -->
+  <div class="gif-overlay">
+
+    <img src="assets/gifs/stars.gif"
+    class="floating-gif gif1">
+
+    <img src="assets/gifs/love.gif"
+    class="floating-gif gif2">
+
+  </div>
+
+  <!-- STICKERS -->
+  <img src="assets/stickers/heart.png"
+  class="dynamic-sticker sticker-heart">
+
+  <img src="assets/stickers/kiss.png"
+  class="dynamic-sticker sticker-kiss">
+
+  <img src="assets/stickers/sparkle.png"
+  class="dynamic-sticker sticker-sparkle">
+
+  <img src="assets/stickers/cute-cat.png"
+  class="dynamic-sticker sticker-cat">
+
+  <!-- START SCREEN -->
+  <section id="start-screen">
+
+    <div class="start-container">
+
+      <h1 class="start-title">
+        I Made Something Special For You ♡
+      </h1>
+
+      <p class="start-subtitle">
+        Wear your headphones and enjoy this little love story ✨
+      </p>
+
+      <button id="startBtn">
+        Start The Surprise ♡
+      </button>
+
+    </div>
+
+  </section>
+
+  <!-- LOADING -->
+  <section id="loading-screen">
+
+    <div class="loading-container">
+
+      <h1 class="loading-title">
+        Preparing Something Beautiful ♡
+      </h1>
+
+      <div class="loader-wrapper">
+
+        <div class="heart-loader">
+          <div class="heart-fill"></div>
+        </div>
+
+      </div>
+
+      <div class="typing-box"
+      id="typing-text"></div>
+
+    </div>
+
+  </section>
+
+  <!-- HERO -->
+  <section class="hero">
+
+    <h1 class="birthday-title">
+      Happy Birthday My Love ♡
+    </h1>
+
+    <p class="subtitle">
+      A little digital world made only for you ✨
+    </p>
+
+  </section>
+
+  <!-- CAKE -->
+  <section class="cake-section">
+
+    <h1 class="section-title">
+      Make A Wish 🎂
+    </h1>
+
+    <div class="cake">
+
+      <div class="candles"
+      id="candles"></div>
+
+      <div class="icing"></div>
+
+      <div class="middle-layer"></div>
+
+      <div class="cake-body"></div>
+
+      <div class="plate"></div>
+
+    </div>
+
+    <h2 class="counter">
+
+      Candles Blown:
+      <span id="blownCount">0</span>/10
+
+    </h2>
+
+    <button class="primary-btn"
+    id="cakeBtn">
+
+      🎂 Tap The Cake
+
+    </button>
+
+    <button class="primary-btn hidden"
+    id="openLetterBtn">
+
+      💌 Open Your Letter
+
+    </button>
+
+  </section>
+
+  <!-- LETTER -->
+  <section class="letter-section hidden"
+  id="letterSection">
+
+    <h1 class="section-title">
+      A Letter For You ♡
+    </h1>
+
+    <div class="envelope">
+
+      <div class="top"></div>
+
+      <div class="letter">
+
+        <div class="letter-content"
+        id="typedLetter"></div>
+
+      </div>
+
+    </div>
+
+    <button class="primary-btn hidden"
+    id="showPhotoBtn">
+
+      📸 Print Our Memories
+
+    </button>
+
+  </section>
+
+  <!-- PHOTO -->
+  <section class="photo-section hidden"
+  id="photoSection">
+
+    <h1 class="photo-title">
+      Our Little Memories ♡
+    </h1>
+
+    <div class="photo-grid">
+
+      <div class="photo">
+        <img src="images/1.png">
+        <p>my favorite smile ♡</p>
+      </div>
+
+      <div class="photo">
+        <img src="images/2.png">
+        <p>you are adorable</p>
+      </div>
+
+      <div class="photo">
+        <img src="images/3.png">
+        <p>tiny moments big love</p>
+      </div>
+
+      <div class="photo">
+        <img src="images/4.png">
+        <p>my comfort person</p>
+      </div>
+
+      <div class="photo">
+        <img src="images/5.png">
+        <p>love u endlessly</p>
+      </div>
+
+      <div class="photo">
+        <img src="images/6.png">
+        <p>our happy world ♡</p>
+      </div>
+
+      <div class="photo">
+        <img src="images/7.png">
+        <p>stay beside me ♡</p>
+      </div>
+
+      <div class="photo">
+        <img src="images/8.png">
+        <p>forever with you ♡</p>
+      </div>
+
+    </div>
+
+    <button class="primary-btn hidden"
+    id="hugBtn">
+
+      🤍 Hug Me
+
+    </button>
+
+  </section>
+
+  <!-- HUG -->
+  <section class="hug-section hidden"
+  id="hugSection">
+
+    <img src="images/hug.png"
+    class="hug-img">
+
+    <h1>
+      Thank You For Staying ♡
+    </h1>
+
+    <p>
+      I Love You Endlessly ✨
+    </p>
+
+  </section>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
